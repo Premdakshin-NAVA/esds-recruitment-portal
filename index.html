@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://txzrqrbixxrkaxdrsdnm.supabase.co wss://txzrqrbixxrkaxdrsdnm.supabase.co https://api.emailjs.com; base-uri 'none'; form-action 'none'">
 <title>Talent Nexus — ESDS</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" integrity="sha384-mY6asDzXlnHeimHHXw8cavPeArhEcAfnCibDFiaDPex3Fudo+edh/hnT7siZz8bg" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js" integrity="sha384-a/lNwZPcu6ljtrss4FfZMEv3VEpCASWo3ikRnWnLZWKIO0wgo4sfkNP0aNRzgqAC" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -918,10 +921,8 @@ async function sendSchedulingEmails(proc, roundName, intDate, intTime, intMode, 
       ta_email: TA_EMAIL,
       reply_to: TA_EMAIL
     };
-    console.log('Sending candidate email to:', c.email, candParams);
     try {
-      const res = await emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_CAND, candParams);
-      console.log('Candidate email result:', res);
+      await emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_CAND, candParams);
       toast('✅ Email sent to '+c.name);
     } catch(e){
       console.error('Candidate email error:', e);
@@ -930,6 +931,8 @@ async function sendSchedulingEmails(proc, roundName, intDate, intTime, intMode, 
   } else { toast('⚠️ No candidate email on file'); }
   // HM email
   if(hmEmail) {
+    // The email must respect the same salary switch as the portal
+    const cc = proc.sal_visible ? compOf(c) : {};
     const hmParams = {
       to_email: hmEmail,
       to_name: hmName,
@@ -938,8 +941,8 @@ async function sendSchedulingEmails(proc, roundName, intDate, intTime, intMode, 
       candidate_exp: `${c.exp||0} yrs total / ${c.rexp||0} yrs relevant`,
       candidate_desig: c.desig||'—',
       candidate_np: c.np||(c.np_neg?'Negotiable':'—'),
-      candidate_curctc: compOf(c).curctc?compOf(c).curctc+' LPA':'—',
-      candidate_expctc: (compOf(c).expctc_min&&compOf(c).expctc_max)?compOf(c).expctc_min+'–'+compOf(c).expctc_max+' LPA':'—',
+      candidate_curctc: cc.curctc?cc.curctc+' LPA':'—',
+      candidate_expctc: (cc.expctc_min&&cc.expctc_max)?cc.expctc_min+'–'+cc.expctc_max+' LPA':'—',
       role: proc.role||'—',
       dept: proc.dept||'—',
       round_name: roundName,
@@ -952,10 +955,8 @@ async function sendSchedulingEmails(proc, roundName, intDate, intTime, intMode, 
       ta_email: TA_EMAIL,
       reply_to: TA_EMAIL
     };
-    console.log('Sending HM email to:', hmEmail, hmParams);
     try {
-      const res = await emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_HM, hmParams);
-      console.log('HM email result:', res);
+      await emailjs.send(EJS_SERVICE_ID, EJS_TEMPLATE_HM, hmParams);
       toast('✅ HM email sent to '+hmName);
     } catch(e){
       console.error('HM email error:', e);
@@ -1029,21 +1030,21 @@ function showLoginErr(msg){
 async function initApp(user){
   currentUser=user;
   // Load profile
-  const {data:prof}=await sb.from('profiles').select('*').eq('id',user.id).single();
+  let {data:prof}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
   if(!prof){
-    // First login — auto-create profile. Prefer a pre-authorized role from
-    // role_provisioning (set by an admin), else fall back to the legacy map.
-    let role = getUserRole(user.id);
-    let name = getUserName(user.id);
-    try {
-      const {data:prov}=await sb.from('role_provisioning').select('*').eq('email',user.email).maybeSingle();
-      if(prov){ role=prov.role||role; name=prov.full_name||name; }
-    } catch(e){ /* provisioning table may not exist yet — ignore */ }
-    await sb.from('profiles').insert({id:user.id,full_name:name,email:user.email,role});
-    currentProfile={id:user.id,full_name:name,email:user.email,role};
-  } else {
-    currentProfile=prof;
+    // First login — the database only accepts people an admin has invited
+    // (role_provisioning) and sets the role, name and email from that invite.
+    await sb.from('profiles').insert({id:user.id,full_name:user.email,email:user.email,role:'hm'});
+    ({data:prof}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle());
   }
+  if(!prof || prof.is_active===false){
+    await sb.auth.signOut();
+    showLoginErr('Your account does not have access to this portal. Please contact the admin.');
+    const btn=document.getElementById('loginBtn');
+    btn.disabled=false; btn.textContent='Sign in';
+    return;
+  }
+  currentProfile=prof;
   activeRole=currentProfile.role;
   // Show app
   document.getElementById('loginScreen').style.display='none';
@@ -1061,24 +1062,6 @@ async function initApp(user){
   applyPermissions();
   loadNotifs();
   subscribeNotifs();
-}
-
-// Map known user IDs to roles/names (fallback for first login)
-function getUserRole(uid){
-  const map={
-    '397d3078-6652-44b0-a895-2d29778bbd7e':'developer',
-    '5c5fa079-b3c7-4b8d-b545-387fbff464ab':'ta',
-    '8987b8c9-84eb-47f9-b957-206025732ad1':'hm'
-  };
-  return map[uid]||'hm';
-}
-function getUserName(uid){
-  const map={
-    '397d3078-6652-44b0-a895-2d29778bbd7e':'Prem Dakshin',
-    '5c5fa079-b3c7-4b8d-b545-387fbff464ab':'Manikandan',
-    '8987b8c9-84eb-47f9-b957-206025732ad1':'Vijay Basker'
-  };
-  return map[uid]||'User';
 }
 
 function updateSidebar(){
@@ -1687,7 +1670,7 @@ async function renderAdmins(){
           <div class="tm-av tm-av-hm">${initials(x.full_name||x.email)}</div>
           <div><div class="tm-name">${esc(x.full_name)||'—'}</div><div class="tm-email">${esc(x.email)} · will be ${esc((x.role||'').toUpperCase())}</div></div>
         </div>
-        <button class="ib" title="Cancel invite" onclick="removeProvision('${esc(x.email)}')"><i class="ti ti-trash" style="color:var(--err-tx)"></i></button>
+        <button class="ib" title="Cancel invite" data-email="${esc(x.email)}" onclick="removeProvision(this.dataset.email)"><i class="ti ti-trash" style="color:var(--err-tx)"></i></button>
       </div>`).join('');
   }
   document.getElementById('admins-list').innerHTML=html||'<div class="empty-team">No users yet</div>';
