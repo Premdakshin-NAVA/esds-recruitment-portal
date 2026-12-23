@@ -6,7 +6,7 @@ These files document the security hardening of the portal's database. The app
 uses the Supabase anon key from the browser, so **all access control must live
 in Row Level Security** — the frontend `PERMS` object is only a UI convenience.
 
-## 007 — `access_lockdown.sql` — ⏳ NOT YET APPLIED
+## 007 — `access_lockdown.sql` — ✅ APPLIED (23 Dec 2026)
 Closes the remaining gaps: reads used to need only a login, so an account with
 no profile (or a deactivated one) could read every candidate. Now an active
 profile is required, new profiles need an invite in `role_provisioning`,
