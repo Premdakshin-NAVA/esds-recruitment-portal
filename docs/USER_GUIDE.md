@@ -137,7 +137,7 @@ Open the candidate → scroll to **Add comment** → type → **Save comment**. 
 ### Give someone portal access (Admin)
 1. **Team** page → **Portal access & roles** card.
 2. Type their name and email, choose the role, press **Add**.
-3. If they already have a login, their role changes immediately. If not, the role is remembered and applied automatically the first time they sign in. (Their login account itself is created by Sachu.)
+3. If they already have a login, their role changes immediately. If not, the role and name are remembered and applied automatically the first time they sign in. Someone who has not been added here cannot get in, even with a login. (Their login account itself is created by Sachu.)
 
 ### Send feedback / report a bug (everyone)
 Click **Feedback** (bottom-right) → pick Bug / Idea / General → type → **Send**. Admins see it under Settings.

@@ -6,6 +6,14 @@ These files document the security hardening of the portal's database. The app
 uses the Supabase anon key from the browser, so **all access control must live
 in Row Level Security** — the frontend `PERMS` object is only a UI convenience.
 
+## 007 — `access_lockdown.sql` — ⏳ NOT YET APPLIED
+Closes the remaining gaps: reads used to need only a login, so an account with
+no profile (or a deactivated one) could read every candidate. Now an active
+profile is required, new profiles need an invite in `role_provisioning`,
+signed-out callers have no table access, comment/timeline/feedback authorship
+is stamped from the login, and HMs can rate only candidates they are assigned
+to. Changes no data. Undo: `007_access_lockdown_rollback.sql`.
+
 ## 001 — `add_role_helpers_and_candidate_comp.sql` — ✅ APPLIED
 Additive and non-breaking. Adds:
 - `app_role()` / `app_name()` — SECURITY DEFINER helpers that read the caller's
