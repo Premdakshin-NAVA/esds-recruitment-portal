@@ -5,7 +5,7 @@
 Talent Nexus is a website where our hiring team keeps track of job candidates — from the first phone call to the final hiring decision. Instead of spreadsheets, email chains, and WhatsApp messages, everything about a candidate lives in one place that the whole team can see.
 
 - **Portal address:** https://premdakshin-nava.github.io/esds-recruitment-portal/
-- **Questions or problems?** Contact Prem Dakshin (Sachu) — premdakshin@gmail.com — or use the **Feedback** button inside the portal (bottom-right corner).
+- **Questions or problems?** Contact Prem Dakshin (Sachu) — premdakshin@gmail.com — or use the **Feedback** in the portal's menu.
 
 ---
 
@@ -68,10 +68,10 @@ These rules are enforced by the system itself, not just hidden buttons — an HM
 This is the story of how one candidate moves through the portal, start to finish:
 
 1. **The TA finds a candidate** and has a first phone call (a "screening call") to check basics: experience, salary expectations, notice period, interest.
-2. **The TA creates a process** in the portal — clicks **New process**, fills in the job details and everything learned in the screening call. The candidate now appears on the dashboard with the stage "Screening call completed".
+2. **The TA creates a process** in the portal — clicks **Add candidate**, fills in the job details and everything learned in the screening call. The candidate now appears on the board with the stage "Screening call completed".
 3. **The TA shares the profile with the HM**, and updates the stage to "Profile shared with HM". The HM reviews and says yes or no to interviewing this person.
 4. **An interview gets scheduled.** The TA picks a "scheduled" stage (like "L1 scheduled"), chooses which HM will interview, enters the date, time, and mode (Teams link for online, venue for in-person). When saved, the portal **automatically emails** the candidate and the HM with the details. The HM also gets a notification inside the portal.
-5. **The interview happens.** Afterwards, the HM opens the candidate, clicks **TEF**, and fills their column: ratings from 1–5 on ten qualities, comments, one reason to hire, one reason not to hire.
+5. **The interview happens.** Afterwards, the HM opens the candidate, clicks **Evaluation form**, and fills their column: ratings from 1–5 on ten qualities, comments, one reason to hire, one reason not to hire.
 6. **The TA updates the outcome** — for example "L1 completed — Selected". If selected, the next round gets scheduled the same way. If rejected, the process closes automatically.
 7. **The HR round** is the final interview. The HM who takes it also fills **Section D** of the TEF (strengths, weaknesses, overall view).
 8. **The decision.** The TA/Admin fills **Section E** of the TEF — proposed designation, department, and the final **Hire / Don't hire** recommendation. The stage is set to its final value and the process closes as **Selected** or **Rejected**.
@@ -82,13 +82,13 @@ At every step, the portal keeps a **timeline** (who did what, when) and a **comm
 
 ## 5. The screens
 
-**Dashboard** — the home page. Four number cards at the top (active processes, scheduled interviews, on hold, average days in pipeline) and the full candidate list below. Use the search box or the filter chips (All / Active / On hold / Scheduled / Closed) to find anyone. Click any row to open the details. The sidebar's "Scheduled" link jumps straight to the scheduled-only view.
+**Pipeline** — the home page. Four figures at the top (in progress, interviews booked, on hold, average days open), the next booked interviews beside them, and every candidate below. The **Board** groups candidates by where they are: Screening, Manager review, Technical rounds, HR round, Closed. The **List** shows the same people in a table. Use the search box or the filters (All / Interview booked / To move forward / On hold / Closed) to find anyone. Click a candidate to open the details.
 
-**Candidate detail panel** — opens when you click a row. Shows everything about the candidate: their info, salary (if you're allowed to see it), the process timeline, and comments. Buttons at the bottom: **TEF**, **Update status**, **Edit details** (depending on your role).
+**Candidate detail panel** — opens when you click a candidate. A bar at the top shows how far they have come and any booked interview. Below it: their info, salary (if you're allowed to see it), the timeline, and comments. Buttons at the bottom: **Update status**, **Evaluation form** (the TEF), **Edit** (depending on your role).
 
-**TEF** — the evaluation form. Five sections: A (candidate info, filled automatically), B (rating table — one column per interviewer), C (interviewer comments), D (HR assessment), E (final recommendation — TA/Admin only). You can expand it to a full page with the ⤢ button. Press **Save** when done.
+**TEF** — the evaluation form. Five sections: A (candidate info, filled automatically), B (rating table — one column per interviewer), C (interviewer comments), D (HR assessment), E (final recommendation — TA/Admin only). It opens on a full page. Press **Save form** when done.
 
-**Team** — the list of TAs and HMs. Admins can add/remove both; TAs can add/remove HMs. Admins also see **Portal access & roles** here — this is where new people are given logins/roles.
+**Team** — the list of TAs and HMs. Admins can add/remove both; TAs can add/remove HMs. Admins also see **Who has access** here — this is where new people are given logins/roles.
 
 **Reports** — charts and numbers: pipeline by stage, outcomes, load per TA, candidate sources. Use the date filters to look at any period.
 
@@ -96,20 +96,20 @@ At every step, the portal keeps a **timeline** (who did what, when) and a **comm
 
 **🔔 Bell (top-right)** — your notifications: interviews assigned to you, status changes on your processes, TEF submissions, new comments. A red badge shows how many are unread. Click a notification to jump to that candidate.
 
-**Feedback button (bottom-right)** — found a bug? Have an idea? Click it, type, send. It goes straight to the admins.
+**Feedback (in the menu)** — found a bug? Have an idea? Click it, type, send. It goes straight to the admins.
 
 ---
 
 ## 6. How to do common tasks
 
 ### Add a new candidate (TA / Admin)
-1. Dashboard → **New process** (top-right).
+1. Pipeline → **Add candidate** (top-right).
 2. Fill the job details (role, department, number of rounds, which TA owns it).
 3. Fill the candidate details from your screening call. Only **name** and **job role** are compulsory — fill the rest as you learn it.
-4. **Create process**. The candidate appears on the dashboard.
+4. **Create process**. The candidate appears on the board.
 
 ### Schedule an interview (TA / Admin)
-1. Click the candidate → **Update status** (or the ⇄ button on their row).
+1. Click the candidate → **Update status** (or the ⇄ button in the List view).
 2. Pick the stage, e.g. **L1 scheduled**.
 3. Choose the **HM** who will interview.
 4. Enter **date, time, mode** (Teams link if online, venue if in-person) and the HM's email.
@@ -121,7 +121,7 @@ At every step, the portal keeps a **timeline** (who did what, when) and a **comm
 3. Choose who conducted it, add a comment if useful → Save. The overall status updates itself.
 
 ### Fill in your evaluation (HM)
-1. Click the candidate you interviewed → **TEF**.
+1. Click the candidate you interviewed → **Evaluation form**.
 2. Find **your column** in the rating table (marked "Editable") and score all ten items from 5 (excellent) to 1 (not acceptable).
 3. In Section C, write your comments plus one reason to hire and one concern.
 4. If you took the **HR round**, also fill Section D.
@@ -129,18 +129,18 @@ At every step, the portal keeps a **timeline** (who did what, when) and a **comm
 
 ### Show or hide salary from the HM (TA / Admin)
 1. Open the candidate's detail panel.
-2. Use the **"Show salary to hiring manager"** switch, then press **Save salary visibility**. When off, HMs cannot see the salary at all — anywhere.
+2. Use the **"Show salary to hiring manager"** switch, and it saves at once. When off, HMs cannot see the salary at all — anywhere.
 
 ### Add a comment (everyone)
 Open the candidate → scroll to **Add comment** → type → **Save comment**. The process owner (TA) is notified.
 
 ### Give someone portal access (Admin)
-1. **Team** page → **Portal access & roles** card.
+1. **Team** page → **Who has access** card.
 2. Type their name and email, choose the role, press **Add**.
 3. If they already have a login, their role changes immediately. If not, the role and name are remembered and applied automatically the first time they sign in. Someone who has not been added here cannot get in, even with a login. (Their login account itself is created by Sachu.)
 
 ### Send feedback / report a bug (everyone)
-Click **Feedback** (bottom-right) → pick Bug / Idea / General → type → **Send**. Admins see it under Settings.
+Click **Feedback** (in the menu) → pick Bug / Idea / General → type → **Send**. Admins see it under Settings.
 
 ---
 
@@ -151,7 +151,7 @@ So nobody is surprised:
 - **Status is automatic.** You only ever pick the *stage*; the portal derives the status (picking a "…Rejected" stage closes the process, a "…scheduled" stage marks it Scheduled, and so on).
 - **Emails go out when an interview is scheduled** — one to the candidate, one to the HM, sent from the portal at the moment you save.
 - **Notifications appear instantly** — no refresh needed if the portal is open.
-- **"Days" counts itself** — the days number on the dashboard is how long the process has been open since it was created.
+- **"Days" counts itself** — the days number is how long the process has been open since it was created.
 - **The timeline writes itself** — every stage change is recorded with who did it and when.
 
 ---
@@ -172,6 +172,9 @@ Correct — every interviewer fills only their own column. Only Admins can edit 
 
 **Does clicking "Update status" always send emails?**
 No. Emails are sent only when you pick a *scheduled* stage (because that's when the candidate and HM need the invite). Other stage changes don't email anyone — they just update the portal and notify the right people inside it.
+
+**How do I pause a candidate?**
+Pick the stage **On hold** and type the reason. To resume, pick the stage they should continue from.
 
 **The same person is applying for two jobs. What do I do?**
 Create two processes (one per job). Each has its own stages, interviews, and TEF.
